@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: airport_pooling
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d airport_pooling"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data:
